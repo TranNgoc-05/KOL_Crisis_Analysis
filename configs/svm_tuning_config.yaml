@@ -1,0 +1,58 @@
+# Configuration for Phase 3: SVM Pipeline & Hyperparameter Tuning (KOL_Crisis_Analysis - IE403)
+# Compatible with src/config.py (load_config, columns_for)
+seed: 42
+
+paths:
+  splits_dir: "data/splits/v1"
+  audit_file: "audit.json"
+  sc1_svm_dir: "sc1_simple_clean_svm"
+  sc3_svm_dir: "sc3_emoji_only_svm"
+  sc4_svm_dir: "sc4_emoji_visolex_svm"
+  models_dir: "models/svm"
+  reports_tables_dir: "reports/tables"
+  reports_figures_dir: "reports/figures"
+  reports_predictions_dir: "reports/predictions"
+  baseline_summary_file: "reports/tables/baseline_validation_summary.csv"
+
+columns:
+  id_col: null
+  text_col: null
+  label_col: null
+
+model_columns:
+  svm:
+    id_col: null
+    text_col: null
+    label_col: null
+
+labels:
+  order: ["negative", "neutral", "positive"]
+
+scenarios:
+  sc1: "sc1_svm_dir"
+  sc3: "sc3_svm_dir"
+  sc4: "sc4_svm_dir"
+
+svm_grid:
+  tfidf:
+    ngram_range:
+      - [1, 1]
+      - [1, 2]
+      - [1, 3]
+    min_df: [1, 2, 3, 5]
+    sublinear_tf: [false, true]
+    lowercase: true
+  linear_svc:
+    C: [0.01, 0.1, 0.5, 1.0, 2.0, 5.0, 10.0]
+    class_weight: [null, "balanced"]
+    max_iter: 3000
+
+optional_experiments:
+  # Decision 3.1: Optional Word(1,2) + Char_wb(3,5) ablation on SC1 & SC3
+  run_char_ngram_ablation: false
+  char_ngram_scenarios: ["sc1", "sc3"]
+  char_ngram_range: [3, 5]
+  char_min_df: 3
+  # Optional RBF kernel check (slower on high-dimensional TF-IDF)
+  run_rbf_kernel: false
+  rbf_C: [0.5, 1.0, 2.0, 5.0]

@@ -1,0 +1,80 @@
+{
+  "sc1": {
+    "scenario": "sc1",
+    "model_path": "D:\\UniversityCourses\\HK7\\IE403.R11\\Project\\KOL_Crisis_Analysis\\models\\svm\\sc1_svm_best.joblib",
+    "predictions_path": "D:\\UniversityCourses\\HK7\\IE403.R11\\Project\\KOL_Crisis_Analysis\\reports\\predictions\\svm_sc1_val_predictions.csv",
+    "best_params": {
+      "kernel": "linear",
+      "ngram_range": [
+        1,
+        3
+      ],
+      "min_df": 1,
+      "sublinear_tf": true,
+      "lowercase": true,
+      "C": 1.0,
+      "class_weight": "balanced",
+      "max_iter": 3000,
+      "vocab_size": 117154
+    },
+    "val_macro_f1": 0.4659698749768677,
+    "train_macro_f1": 0.9954341554359685,
+    "predicted_classes": [
+      "negative",
+      "neutral",
+      "positive"
+    ]
+  },
+  "sc3": {
+    "scenario": "sc3",
+    "model_path": "D:\\UniversityCourses\\HK7\\IE403.R11\\Project\\KOL_Crisis_Analysis\\models\\svm\\sc3_svm_best.joblib",
+    "predictions_path": "D:\\UniversityCourses\\HK7\\IE403.R11\\Project\\KOL_Crisis_Analysis\\reports\\predictions\\svm_sc3_val_predictions.csv",
+    "best_params": {
+      "kernel": "linear",
+      "ngram_range": [
+        1,
+        1
+      ],
+      "min_df": 5,
+      "sublinear_tf": true,
+      "lowercase": true,
+      "C": 0.1,
+      "class_weight": "balanced",
+      "max_iter": 3000,
+      "vocab_size": 1851
+    },
+    "val_macro_f1": 0.48771621236186496,
+    "train_macro_f1": 0.7904743964340796,
+    "predicted_classes": [
+      "negative",
+      "neutral",
+      "positive"
+    ]
+  },
+  "sc4": {
+    "scenario": "sc4",
+    "model_path": "D:\\UniversityCourses\\HK7\\IE403.R11\\Project\\KOL_Crisis_Analysis\\models\\svm\\sc4_svm_best.joblib",
+    "predictions_path": "D:\\UniversityCourses\\HK7\\IE403.R11\\Project\\KOL_Crisis_Analysis\\reports\\predictions\\svm_sc4_val_predictions.csv",
+    "best_params": {
+      "kernel": "linear",
+      "ngram_range": [
+        1,
+        1
+      ],
+      "min_df": 3,
+      "sublinear_tf": true,
+      "lowercase": true,
+      "C": 0.1,
+      "class_weight": "balanced",
+      "max_iter": 3000,
+      "vocab_size": 2535
+    },
+    "val_macro_f1": 0.49240673289358455,
+    "train_macro_f1": 0.7995270762638493,
+    "predicted_classes": [
+      "negative",
+      "neutral",
+      "positive"
+    ]
+  }
+}
