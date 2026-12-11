@@ -1,0 +1,16 @@
+{
+  "seed": 42,
+  "trials": 20000,
+  "ratios": [0.70, 0.15, 0.15],
+  "expected_rows": 9442,
+  "expected_labels": {"negative":2530,"neutral":3780,"positive":3132},
+  "expected_groups": 29,
+  "expected_source_counts": {"human":7405,"gemini-3.8-flash":2037},
+  "quarantine_ids": ["CMT_12609","CMT_08551","CMT_12982"],
+  "annotation": "data/annotated/comments_T0_T14_for_annotation.csv",
+  "labels": "data/annotated/9772_LLM_and_gold_labeled_formated.csv",
+  "preprocessed": "data/preprocessed",
+  "revision": "9442",
+  "output": "data/splits/v1",
+  "human_only_evaluation": true
+}
