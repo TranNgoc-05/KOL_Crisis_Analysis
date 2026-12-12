@@ -1,26 +1,160 @@
 {
   "sc4": {
     "scenario": "sc4",
-    "checkpoint_dir": "D:\\UniversityCourses\\HK7\\IE403.R11\\Project\\KOL_Crisis_Analysis\\models\\phobert\\sc4\\best_single_seed",
-    "predictions_path": "D:\\UniversityCourses\\HK7\\IE403.R11\\Project\\KOL_Crisis_Analysis\\reports\\predictions\\phobert_sc4_val_predictions.csv",
+    "checkpoint_dir": "/content/KOL_Crisis_Analysis/models/phobert/sc4/best_single_seed",
+    "predictions_path": "/content/KOL_Crisis_Analysis/reports/predictions/phobert_sc4_val_predictions.csv",
     "max_seq_length": 128,
     "best_params": {
       "lr": 1e-05,
       "batch_size": 16,
       "dropout": 0.1,
-      "loss_type": "ce",
+      "loss_type": "weighted_ce",
       "pooling": "cls"
     },
-    "best_epoch": 1,
-    "val_macro_f1": 0.3280423280423281,
-    "train_macro_f1": 0.2610198789974071,
+    "best_epoch": 3,
+    "val_macro_f1": 0.5376610857432774,
+    "train_macro_f1": 0.8139716196602578,
     "history": [
       {
         "epoch": 1,
-        "train_loss": 1.07665,
-        "val_loss": 1.0149,
-        "val_macro_f1": 0.3280423280423281,
-        "val_accuracy": 0.5
+        "train_loss": 0.92544,
+        "val_loss": 1.0785,
+        "val_macro_f1": 0.4947788868328598,
+        "val_accuracy": 0.5031789282470481
+      },
+      {
+        "epoch": 2,
+        "train_loss": 0.71358,
+        "val_loss": 1.08815,
+        "val_macro_f1": 0.51934184947613,
+        "val_accuracy": 0.5622161671207992
+      },
+      {
+        "epoch": 3,
+        "train_loss": 0.60398,
+        "val_loss": 1.10921,
+        "val_macro_f1": 0.5376610857432774,
+        "val_accuracy": 0.5776566757493188
+      },
+      {
+        "epoch": 4,
+        "train_loss": 0.51594,
+        "val_loss": 1.1706,
+        "val_macro_f1": 0.5236203373629956,
+        "val_accuracy": 0.5694822888283378
+      },
+      {
+        "epoch": 5,
+        "train_loss": 0.46348,
+        "val_loss": 1.21521,
+        "val_macro_f1": 0.5294680777881847,
+        "val_accuracy": 0.5676657584014533
+      }
+    ]
+  },
+  "sc1": {
+    "scenario": "sc1",
+    "checkpoint_dir": "/content/KOL_Crisis_Analysis/models/phobert/sc1/best_single_seed",
+    "predictions_path": "/content/KOL_Crisis_Analysis/reports/predictions/phobert_sc1_val_predictions.csv",
+    "max_seq_length": 128,
+    "best_params": {
+      "lr": 1e-05,
+      "batch_size": 16,
+      "dropout": 0.2,
+      "loss_type": "weighted_ce",
+      "pooling": "cls"
+    },
+    "best_epoch": 3,
+    "val_macro_f1": 0.5492471915940742,
+    "train_macro_f1": 0.8094301034167607,
+    "history": [
+      {
+        "epoch": 1,
+        "train_loss": 0.93019,
+        "val_loss": 1.03304,
+        "val_macro_f1": 0.5296250348490936,
+        "val_accuracy": 0.5603996366939146
+      },
+      {
+        "epoch": 2,
+        "train_loss": 0.70426,
+        "val_loss": 1.05183,
+        "val_macro_f1": 0.5239487570059832,
+        "val_accuracy": 0.5622161671207992
+      },
+      {
+        "epoch": 3,
+        "train_loss": 0.59252,
+        "val_loss": 1.07129,
+        "val_macro_f1": 0.5492471915940742,
+        "val_accuracy": 0.5831062670299727
+      },
+      {
+        "epoch": 4,
+        "train_loss": 0.50815,
+        "val_loss": 1.13472,
+        "val_macro_f1": 0.5451346315324838,
+        "val_accuracy": 0.584014532243415
+      },
+      {
+        "epoch": 5,
+        "train_loss": 0.4466,
+        "val_loss": 1.18311,
+        "val_macro_f1": 0.5335073211264963,
+        "val_accuracy": 0.5658492279745686
+      }
+    ]
+  },
+  "sc3": {
+    "scenario": "sc3",
+    "checkpoint_dir": "/content/KOL_Crisis_Analysis/models/phobert/sc3/best_single_seed",
+    "predictions_path": "/content/KOL_Crisis_Analysis/reports/predictions/phobert_sc3_val_predictions.csv",
+    "max_seq_length": 128,
+    "best_params": {
+      "lr": 1e-05,
+      "batch_size": 16,
+      "dropout": 0.1,
+      "loss_type": "weighted_ce",
+      "pooling": "cls"
+    },
+    "best_epoch": 3,
+    "val_macro_f1": 0.5363063987684048,
+    "train_macro_f1": 0.8230741402164075,
+    "history": [
+      {
+        "epoch": 1,
+        "train_loss": 0.92408,
+        "val_loss": 1.04136,
+        "val_macro_f1": 0.501187295681482,
+        "val_accuracy": 0.5095367847411444
+      },
+      {
+        "epoch": 2,
+        "train_loss": 0.69938,
+        "val_loss": 1.05991,
+        "val_macro_f1": 0.5279550022031113,
+        "val_accuracy": 0.5740236148955495
+      },
+      {
+        "epoch": 3,
+        "train_loss": 0.59,
+        "val_loss": 1.07676,
+        "val_macro_f1": 0.5363063987684048,
+        "val_accuracy": 0.5776566757493188
+      },
+      {
+        "epoch": 4,
+        "train_loss": 0.50289,
+        "val_loss": 1.13603,
+        "val_macro_f1": 0.5350782891231413,
+        "val_accuracy": 0.5740236148955495
+      },
+      {
+        "epoch": 5,
+        "train_loss": 0.44735,
+        "val_loss": 1.18192,
+        "val_macro_f1": 0.5341511186853893,
+        "val_accuracy": 0.5703905540417802
       }
     ]
   }

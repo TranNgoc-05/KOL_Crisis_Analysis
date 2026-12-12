@@ -8,9 +8,9 @@
   "max_seq_length": 128,
   "lr": 1e-05,
   "batch_size": 16,
-  "loss_type": "ce",
-  "best_epoch": 1,
-  "val_macro_f1": 0.3280423280423281,
+  "loss_type": "weighted_ce",
+  "best_epoch": 3,
+  "val_macro_f1": 0.5376610857432774,
   "label_order": [
     "negative",
     "neutral",
