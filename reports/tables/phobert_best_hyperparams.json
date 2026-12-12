@@ -1,0 +1,27 @@
+{
+  "sc4": {
+    "scenario": "sc4",
+    "checkpoint_dir": "D:\\UniversityCourses\\HK7\\IE403.R11\\Project\\KOL_Crisis_Analysis\\models\\phobert\\sc4\\best_single_seed",
+    "predictions_path": "D:\\UniversityCourses\\HK7\\IE403.R11\\Project\\KOL_Crisis_Analysis\\reports\\predictions\\phobert_sc4_val_predictions.csv",
+    "max_seq_length": 128,
+    "best_params": {
+      "lr": 1e-05,
+      "batch_size": 16,
+      "dropout": 0.1,
+      "loss_type": "ce",
+      "pooling": "cls"
+    },
+    "best_epoch": 1,
+    "val_macro_f1": 0.3280423280423281,
+    "train_macro_f1": 0.2610198789974071,
+    "history": [
+      {
+        "epoch": 1,
+        "train_loss": 1.07665,
+        "val_loss": 1.0149,
+        "val_macro_f1": 0.3280423280423281,
+        "val_accuracy": 0.5
+      }
+    ]
+  }
+}

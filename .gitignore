@@ -1,10 +1,9 @@
 # Dữ liệu lớn, file raw/processed/annotated (để trên máy hoặc Google Drive)
-data/
-results/
 *.csv
 *.xlsx
 *.parquet
 *.zip
+data/*
 
 # Python & Jupyter
 __pycache__/
@@ -25,3 +24,6 @@ Thumbs.db
 # Biến môi trường & API key
 .env
 *.key
+
+# PhoBERT model checkpoints
+models/phobert/**/*.pt

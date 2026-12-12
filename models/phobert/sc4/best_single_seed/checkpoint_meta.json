@@ -1,0 +1,19 @@
+{
+  "model_name": "vinai/phobert-base-v2",
+  "num_labels": 3,
+  "dropout": 0.1,
+  "pooling": "cls",
+  "scenario": "sc4",
+  "seed": 42,
+  "max_seq_length": 128,
+  "lr": 1e-05,
+  "batch_size": 16,
+  "loss_type": "ce",
+  "best_epoch": 1,
+  "val_macro_f1": 0.3280423280423281,
+  "label_order": [
+    "negative",
+    "neutral",
+    "positive"
+  ]
+}
