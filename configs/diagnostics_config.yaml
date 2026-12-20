@@ -1,0 +1,111 @@
+# Configuration for Model Diagnostics, Robustness Checks & Error Analysis
+# Project: KOL_Crisis_Analysis (IE403)
+# Fully compatible with src/config.py (load_config, columns_for)
+seed: 42
+
+paths:
+  splits_dir: "data/splits/v1"
+  audit_file: "audit.json"
+  # Relative to splits_dir (auto-joined by src/config.py because key starts with 'sc' and ends with '_dir')
+  sc1_svm_dir: "sc1_simple_clean_svm"
+  sc3_svm_dir: "sc3_emoji_only_svm"
+  sc4_svm_dir: "sc4_emoji_visolex_svm"
+  sc1_phobert_dir: "sc1_simple_clean_phobert"
+  sc3_phobert_dir: "sc3_emoji_only_phobert"
+  sc4_phobert_dir: "sc4_emoji_visolex_phobert"
+
+  # Resolved from PROJECT_ROOT by src/config.py
+  models_svm_dir: "models/svm"
+  models_phobert_dir: "models/phobert"
+  reports_tables_dir: "reports/tables"
+  reports_figures_dir: "reports/figures"
+  reports_predictions_dir: "reports/predictions"
+
+  # Existing trained model summaries & hyperparameters
+  svm_summary_file: "reports/tables/svm_tuned_validation_summary.csv"
+  svm_best_hp_file: "reports/tables/svm_best_hyperparams.json"
+  phobert_summary_file: "reports/tables/phobert_tuned_validation_summary.csv"
+  phobert_best_hp_file: "reports/tables/phobert_best_hyperparams.json"
+  phobert_multiseed_runs_file: "reports/tables/phobert_multiseed_runs.csv"
+  phobert_multiseed_summary_file: "reports/tables/phobert_multiseed_summary.csv"
+
+  # Dedicated diagnostics output directories
+  diagnostics_tables_dir: "reports/tables/diagnostics"
+  diagnostics_figures_dir: "reports/figures/diagnostics"
+  error_analysis_dir: "reports/error_analysis"
+
+columns:
+  id_col: null
+  text_col: null
+  label_col: null
+  kol_col: kol_name
+
+model_columns:
+  svm:
+    id_col: null
+    text_col: null
+    label_col: null
+  phobert:
+    id_col: null
+    text_col: null
+    label_col: null
+
+labels:
+  order: ["negative", "neutral", "positive"]
+
+overfitting_audit:
+  gap_warning_threshold: 0.15
+  # Check whether tightening C on SVM SC1/SC4 reduces Train-Val gap without losing Val Macro-F1
+  svm_check_scenarios: ["sc1", "sc4"]
+  svm_c_grid: [0.01, 0.03, 0.05, 0.1, 0.25, 0.5, 1.0]
+
+llm_label_ablation:
+  # Best scenarios confirmed on Validation: SVM (SC4) and PhoBERT (SC1)
+  svm_scenario: "sc4"
+  phobert_scenario: "sc1"
+  # Sample weights to test for LLM rows (Human rows always = 1.0; 0.0 = Human-only exclusion)
+  llm_weights: [1.0, 0.7, 0.5, 0.0]
+  # PhoBERT training settings (inherits best hyperparams from phobert_best_hyperparams.json)
+  phobert_epochs: 5
+  phobert_patience: 2
+  phobert_warmup_ratio: 0.1
+  phobert_weight_decay: 0.01
+  phobert_max_grad_norm: 1.0
+  phobert_fp16: true
+  phobert_num_workers: 0
+
+cross_event_sensitivity:
+  drama_keyword: "drama"
+  positive_keyword: "positive"
+  # Prediction files inside reports_predictions_dir to evaluate
+  prediction_models:
+    Tuned_SVM_SC1: "svm_sc1_val_predictions.csv"
+    Tuned_SVM_SC3: "svm_sc3_val_predictions.csv"
+    Tuned_SVM_SC4: "svm_sc4_val_predictions.csv"
+    Tuned_PhoBERT_SC1: "phobert_sc1_val_predictions.csv"
+    Tuned_PhoBERT_SC3: "phobert_sc3_val_predictions.csv"
+    Tuned_PhoBERT_SC4: "phobert_sc4_val_predictions.csv"
+    PhoBERT_SC1_Ensemble: "phobert_sc1_ensemble_val_predictions.csv"
+    PhoBERT_SC3_Ensemble: "phobert_sc3_ensemble_val_predictions.csv"
+    PhoBERT_SC4_Ensemble: "phobert_sc4_ensemble_val_predictions.csv"
+
+error_and_keyword_analysis:
+  error_sample_size: 150
+  svm_best_scenario: "sc4"
+  phobert_best_scenario: "sc1"
+  phobert_compare_scenario: "sc4"
+  top_k_keywords: 25
+  leakage_check_top_k: 50
+  # Optional extra KOL aliases/nicknames to check for leakage (all lowercase)
+  extra_kol_aliases: ["mtp", "sơn tùng", "son tung", "hải đăng", "hai dang", "hiwon", "viruss", "jack", "j97", "trấn thành", "tran thanh", "thủy tiên", "thuy tien", "hòa minzy", "hoa minzy"]
+
+threshold_tuning:
+  enabled: false  # Enable after reviewing Neutral bias and class recall.
+  # Evaluate probability multiplier tuning on best PhoBERT predictions
+  target_prediction_files:
+    Tuned_PhoBERT_SC1: "phobert_sc1_val_predictions.csv"
+    PhoBERT_SC1_Ensemble: "phobert_sc1_ensemble_val_predictions.csv"
+  # Grid range for multipliers on [negative, positive] while keeping neutral = 1.0
+  multiplier_min: 0.70
+  multiplier_max: 1.50
+  multiplier_step: 0.05
