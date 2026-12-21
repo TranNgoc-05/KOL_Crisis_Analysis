@@ -1,0 +1,72 @@
+# Configuration for Phase 4: PhoBERT Fine-tuning (KOL_Crisis_Analysis - IE403)
+# Compatible with src/config.py (load_config, columns_for)
+seed: 42
+
+paths:
+  splits_dir: "data/splits/v1"
+  audit_file: "audit.json"
+  sc1_phobert_dir: "sc1_simple_clean_phobert"
+  sc3_phobert_dir: "sc3_emoji_only_phobert"
+  sc4_phobert_dir: "sc4_emoji_visolex_phobert"
+  models_dir: "models/phobert"
+  reports_tables_dir: "reports/tables"
+  reports_figures_dir: "reports/figures"
+  reports_predictions_dir: "reports/predictions"
+  svm_summary_file: "reports/tables/svm_tuned_validation_summary.csv"
+
+columns:
+  id_col: null
+  text_col: null
+  label_col: null
+
+model_columns:
+  phobert:
+    id_col: null
+    text_col: null
+    label_col: null
+
+labels:
+  order: ["negative", "neutral", "positive"]
+
+scenarios:
+  sc1: "sc1_phobert_dir"
+  sc3: "sc3_phobert_dir"
+  sc4: "sc4_phobert_dir"
+
+model:
+  # Decision 4.1: Unified backbone across SC1, SC3, SC4
+  name: "vinai/phobert-base-v2"
+  # Pooling strategy over last hidden state: "cls" or "mean"
+  pooling: "cls"
+  # Decision 4.3: null = auto-select (128 if p99 <= 128 else 256), or set 128 / 256 explicitly
+  max_seq_length: null
+
+training:
+  epochs: 5
+  patience: 2
+  warmup_ratio: 0.1
+  # "linear" or "cosine"
+  scheduler: "linear"
+  weight_decay: 0.01
+  max_grad_norm: 1.0
+  # Evaluate every epoch (1.0) or every half-epoch (0.5)
+  eval_every_fraction: 1.0
+  fp16: true
+  num_workers: 2
+
+tuning:
+  # Decision 4.2:
+  # - "budget": full grid on anchor_scenario (sc4), transfer top_k_transfer configs to sc3 & sc1
+  # - "full": full grid independently on SC1, SC3, SC4 (requires more GPU time)
+  strategy: "budget"
+  anchor_scenario: "sc4"
+  top_k_transfer: 2
+  learning_rates: [1.0e-5, 2.0e-5, 3.0e-5, 5.0e-5]
+  batch_sizes: [16, 32]
+  dropouts: [0.1, 0.2]
+  # "ce" (standard Cross-Entropy) vs "weighted_ce" (inverse class frequency weights)
+  loss_types: ["ce", "weighted_ce"]
+
+multiseed:
+  enabled: true
+  seeds: [42, 100, 2026]

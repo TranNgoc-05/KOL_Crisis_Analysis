@@ -1,0 +1,248 @@
+{
+  "checkpoints": {
+    "models/phobert/sc1/best_single_seed": {
+      "batch_size": 16,
+      "best_epoch": 3,
+      "dropout": 0.2,
+      "label_order": [
+        "negative",
+        "neutral",
+        "positive"
+      ],
+      "loss_type": "weighted_ce",
+      "lr": 1e-05,
+      "max_seq_length": 128,
+      "model_name": "vinai/phobert-base-v2",
+      "num_labels": 3,
+      "pooling": "cls",
+      "scenario": "sc1",
+      "seed": 42,
+      "val_macro_f1": 0.5492471915940742
+    },
+    "models/phobert/sc1/seed_100": {
+      "batch_size": 16,
+      "best_epoch": 3,
+      "dropout": 0.2,
+      "label_order": [
+        "negative",
+        "neutral",
+        "positive"
+      ],
+      "loss_type": "weighted_ce",
+      "lr": 1e-05,
+      "max_seq_length": 128,
+      "model_name": "vinai/phobert-base-v2",
+      "num_labels": 3,
+      "pooling": "cls",
+      "scenario": "sc1",
+      "seed": 100,
+      "val_macro_f1": 0.5423181074371849
+    },
+    "models/phobert/sc1/seed_2026": {
+      "batch_size": 16,
+      "best_epoch": 2,
+      "dropout": 0.2,
+      "label_order": [
+        "negative",
+        "neutral",
+        "positive"
+      ],
+      "loss_type": "weighted_ce",
+      "lr": 1e-05,
+      "max_seq_length": 128,
+      "model_name": "vinai/phobert-base-v2",
+      "num_labels": 3,
+      "pooling": "cls",
+      "scenario": "sc1",
+      "seed": 2026,
+      "val_macro_f1": 0.5337018489984592
+    },
+    "models/phobert/sc1/seed_42": {
+      "batch_size": 16,
+      "best_epoch": 3,
+      "dropout": 0.2,
+      "label_order": [
+        "negative",
+        "neutral",
+        "positive"
+      ],
+      "loss_type": "weighted_ce",
+      "lr": 1e-05,
+      "max_seq_length": 128,
+      "model_name": "vinai/phobert-base-v2",
+      "num_labels": 3,
+      "pooling": "cls",
+      "scenario": "sc1",
+      "seed": 42,
+      "val_macro_f1": 0.5492471915940742
+    },
+    "models/phobert/sc3/best_single_seed": {
+      "batch_size": 16,
+      "best_epoch": 3,
+      "dropout": 0.1,
+      "label_order": [
+        "negative",
+        "neutral",
+        "positive"
+      ],
+      "loss_type": "weighted_ce",
+      "lr": 1e-05,
+      "max_seq_length": 128,
+      "model_name": "vinai/phobert-base-v2",
+      "num_labels": 3,
+      "pooling": "cls",
+      "scenario": "sc3",
+      "seed": 42,
+      "val_macro_f1": 0.5363063987684048
+    },
+    "models/phobert/sc4/best_single_seed": {
+      "batch_size": 16,
+      "best_epoch": 3,
+      "dropout": 0.1,
+      "label_order": [
+        "negative",
+        "neutral",
+        "positive"
+      ],
+      "loss_type": "weighted_ce",
+      "lr": 1e-05,
+      "max_seq_length": 128,
+      "model_name": "vinai/phobert-base-v2",
+      "num_labels": 3,
+      "pooling": "cls",
+      "scenario": "sc4",
+      "seed": 42,
+      "val_macro_f1": 0.5376610857432774
+    }
+  },
+  "commit": "8be794644576a1194658278dd253bb55ec514089",
+  "proposal": {
+    "additional_keyword_masking": false,
+    "comparison": {
+      "checkpoint": "models/svm/sc4_svm_best.joblib",
+      "model": "LinearSVC",
+      "params": {
+        "C": 0.1,
+        "class_weight": "balanced",
+        "kernel": "linear",
+        "lowercase": true,
+        "max_iter": 3000,
+        "min_df": 3,
+        "ngram_range": [
+          1,
+          1
+        ],
+        "sublinear_tf": true,
+        "vocab_size": 2535
+      },
+      "scenario": "sc4"
+    },
+    "label_order": [
+      "negative",
+      "neutral",
+      "positive"
+    ],
+    "label_source_weights": {
+      "gemini-3.8-flash": 1.0,
+      "human": 1.0
+    },
+    "primary": {
+      "batch_size": 16,
+      "best_epoch": 3,
+      "checkpoint_dir": "models/phobert/sc1/best_single_seed",
+      "decision": "argmax",
+      "dropout": 0.2,
+      "loss_type": "weighted_ce",
+      "lr": 1e-05,
+      "max_seq_length": 128,
+      "model": "vinai/phobert-base-v2",
+      "pooling": "cls",
+      "scenario": "sc1",
+      "seed": 42,
+      "training": {
+        "epochs": 5,
+        "eval_every_fraction": 1.0,
+        "fp16": true,
+        "max_grad_norm": 1.0,
+        "num_workers": 2,
+        "patience": 2,
+        "scheduler": "linear",
+        "warmup_ratio": 0.1,
+        "weight_decay": 0.01
+      }
+    },
+    "primary_metric": "macro_f1",
+    "retrain_on_train_plus_validation": false,
+    "status": "proposed_before_test",
+    "supplementary": {
+      "checkpoint_dirs": [
+        "models/phobert/sc1/seed_42",
+        "models/phobert/sc1/seed_100",
+        "models/phobert/sc1/seed_2026"
+      ],
+      "decision": "mean_softmax_then_argmax",
+      "scenario": "sc1"
+    }
+  },
+  "svm": {
+    "sc1": [
+      {
+        "C": 1.0,
+        "class_weight": "balanced",
+        "kernel": "linear",
+        "lowercase": true,
+        "max_iter": 3000,
+        "min_df": 1,
+        "ngram_range": [
+          1,
+          3
+        ],
+        "sublinear_tf": true,
+        "vocab_size": 117154
+      },
+      0.4659698749768677
+    ],
+    "sc3": [
+      {
+        "C": 0.1,
+        "class_weight": "balanced",
+        "kernel": "linear",
+        "lowercase": true,
+        "max_iter": 3000,
+        "min_df": 5,
+        "ngram_range": [
+          1,
+          1
+        ],
+        "sublinear_tf": true,
+        "vocab_size": 1851
+      },
+      0.48771621236186496
+    ],
+    "sc4": [
+      {
+        "C": 0.1,
+        "class_weight": "balanced",
+        "kernel": "linear",
+        "lowercase": true,
+        "max_iter": 3000,
+        "min_df": 3,
+        "ngram_range": [
+          1,
+          1
+        ],
+        "sublinear_tf": true,
+        "vocab_size": 2535
+      },
+      0.49240673289358455
+    ]
+  },
+  "joblib_git_blobs": {
+    "dummy_majority": "ef5b0c1d51c84940ccfd1d718f62f36bdf041045",
+    "dummy_stratified": "b0b1b66d3375b128f540325ce668920a40e62469",
+    "sc1_linear_svm_default": "e6271d26aabcba9690ccfffb3692af90d6de0310",
+    "svm_sc1": "bde66babdcb41df0f346249bec86108a9a32dba1",
+    "svm_sc3": "5aa7efe7b279f53b52234c35bb61eb622d45b2bd",
+    "svm_sc4": "1c8b60e408245b9904d89978aed6828f99cf106f"
+  }
+}

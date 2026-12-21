@@ -1,0 +1,57 @@
+status: proposed_before_test
+primary_metric: macro_f1
+label_order:
+- negative
+- neutral
+- positive
+label_source_weights:
+  human: 1.0
+  gemini-3.8-flash: 1.0
+retrain_on_train_plus_validation: false
+additional_keyword_masking: false
+primary:
+  model: vinai/phobert-base-v2
+  scenario: sc1
+  checkpoint_dir: models/phobert/sc1/best_single_seed
+  seed: 42
+  best_epoch: 3
+  max_seq_length: 128
+  decision: argmax
+  training:
+    epochs: 5
+    patience: 2
+    warmup_ratio: 0.1
+    scheduler: linear
+    weight_decay: 0.01
+    max_grad_norm: 1.0
+    eval_every_fraction: 1.0
+    fp16: true
+    num_workers: 2
+  lr: 1.0e-05
+  batch_size: 16
+  dropout: 0.2
+  loss_type: weighted_ce
+  pooling: cls
+comparison:
+  model: LinearSVC
+  scenario: sc4
+  checkpoint: models/svm/sc4_svm_best.joblib
+  params:
+    kernel: linear
+    ngram_range:
+    - 1
+    - 1
+    min_df: 3
+    sublinear_tf: true
+    lowercase: true
+    C: 0.1
+    class_weight: balanced
+    max_iter: 3000
+    vocab_size: 2535
+supplementary:
+  scenario: sc1
+  checkpoint_dirs:
+  - models/phobert/sc1/seed_42
+  - models/phobert/sc1/seed_100
+  - models/phobert/sc1/seed_2026
+  decision: mean_softmax_then_argmax

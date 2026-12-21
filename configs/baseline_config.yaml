@@ -1,0 +1,45 @@
+seed: 42
+
+paths:
+  splits_dir: "data/splits/v1"
+  audit_file: "audit.json"
+  sc1_svm_dir: "sc1_simple_clean_svm"
+  sc1_phobert_dir: "sc1_simple_clean_phobert"
+  models_dir: "models/baselines"
+  reports_tables_dir: "reports/tables"
+  reports_figures_dir: "reports/figures"
+  reports_predictions_dir: "reports/predictions"
+
+# Leave null for auto-detection, or set explicit column names from your CSV files
+columns:
+  id_col: sample_uid # e.g., "sample_uid" or "comment_id"
+  text_col: null # e.g., "text", "comment_text", "text_cleaned", "text_svm", "text_phobert"
+  label_col: label # e.g., "label", "final_label", "sentiment"
+
+model_columns:
+  svm:
+    text_col: null # auto-detect, prefer text_svm
+  phobert:
+    text_col: null # auto-detect, prefer text_phobert
+
+labels:
+  order: ["negative", "neutral", "positive"]
+
+baseline_svm:
+  tfidf:
+    ngram_range: [1, 1]
+    lowercase: true
+    sublinear_tf: false
+  linear_svc:
+    C: 1.0
+    class_weight: null
+    max_iter: 2000
+
+baseline_phobert:
+  model_name: "vinai/phobert-base-v2"
+  max_length: 128
+  batch_size: 16
+  epochs: 3
+  learning_rate: 2.0e-5
+  weight_decay: 0.01
+  warmup_ratio: 0.1

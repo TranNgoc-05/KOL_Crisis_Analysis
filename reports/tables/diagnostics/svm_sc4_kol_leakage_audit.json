@@ -1,0 +1,69 @@
+{
+  "model_path": "/content/KOL_Crisis_Analysis/models/svm/sc4_svm_best.joblib",
+  "vocab_size": 2535,
+  "classes": [
+    "negative",
+    "neutral",
+    "positive"
+  ],
+  "leakage_check_top_k": 50,
+  "n_kol_terms_checked": 121,
+  "n_leakage_hits": 6,
+  "status": "REVIEW_POTENTIAL_LEAKAGE",
+  "hits": [
+    {
+      "class": "negative",
+      "rank": 20,
+      "feature": "ngân",
+      "weight": 0.71272,
+      "matched_kol_terms": [
+        "ngân"
+      ]
+    },
+    {
+      "class": "neutral",
+      "rank": 6,
+      "feature": "nguyễn",
+      "weight": 0.77885,
+      "matched_kol_terms": [
+        "nguyễn"
+      ]
+    },
+    {
+      "class": "neutral",
+      "rank": 16,
+      "feature": "trang",
+      "weight": 0.56078,
+      "matched_kol_terms": [
+        "trang"
+      ]
+    },
+    {
+      "class": "neutral",
+      "rank": 23,
+      "feature": "jack",
+      "weight": 0.5192,
+      "matched_kol_terms": [
+        "jack"
+      ]
+    },
+    {
+      "class": "neutral",
+      "rank": 29,
+      "feature": "minh",
+      "weight": 0.49195,
+      "matched_kol_terms": [
+        "minh"
+      ]
+    },
+    {
+      "class": "positive",
+      "rank": 46,
+      "feature": "phương",
+      "weight": 0.66246,
+      "matched_kol_terms": [
+        "phương"
+      ]
+    }
+  ]
+}

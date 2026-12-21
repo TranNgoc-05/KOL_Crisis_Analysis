@@ -1,0 +1,8 @@
+sentiment: data/features/comments_t0_t14_sentiment.csv
+text: data/preprocessed/sc1_simple_clean_phobert_t0_t14.csv
+annotation: data/annotated/comments_T0_T14_for_annotation.csv
+features: data/features/event_v2
+reports: reports/event_analysis_v2
+top_k: 20
+min_df: 3
+low_score: 0.50
